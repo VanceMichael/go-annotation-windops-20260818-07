@@ -89,6 +89,7 @@ func TestVesselReservationChecksDocuments(t *testing.T) {
 func TestCrewQualificationUsesHalfOpenValidity(t *testing.T) {
 	ctx := baseline()
 	ctx.Status = "valid"
+	check(t).allowed(EvaluateCrewMemberIsQualified(ctx))
 	ctx.Now = ctx.ValidUntil
 	checkDenied(t, "qualification_outside_validity").denied(EvaluateCrewMemberIsQualified(ctx))
 }
